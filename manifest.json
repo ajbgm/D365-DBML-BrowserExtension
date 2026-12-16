@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "D365 Record-to-DBML",
+  "version": "1.0.0",
+  "author": "Ajith Madathil",
+  "description": "Instantly generate DBML schema definitions for the currently open Dynamics 365 / Dataverse table.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "sidePanel"],
+  "host_permissions": [
+    "https://*.dynamics.com/*",
+    "https://*.crm.dynamics.com/*",
+    "https://*.crm4.dynamics.com/*",
+    "https://*.crm11.dynamics.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Generate DBML for Current D365 Table",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.dynamics.com/*",
+        "https://*.crm.dynamics.com/*",
+        "https://*.crm4.dynamics.com/*",
+        "https://*.crm11.dynamics.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
